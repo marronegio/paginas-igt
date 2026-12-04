@@ -1,0 +1,1697 @@
+/* ==========================================================================
+   FCC · Funil SE Carreiras — Captação do Diagnóstico de Nova Carreira
+   Página clara com as cores da FCC (off-white, azul-claro, petróleo) e os
+   tipos e o botão do Destrave (Saira Condensed 900 + Inter, dourado com brilho).
+
+   Fonte de verdade do CSS. O <style> do index.html é a versão minificada
+   deste arquivo — editar SEMPRE nos dois (README §2).
+   v1a e v1b usam este mesmo arquivo (copiado nas duas pastas).
+   Prefixo de classe: nc-
+   ========================================================================== */
+
+/* ---------- Fontes self-hosted ---------- */
+@font-face {
+  font-family: 'Saira Condensed';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('assets/fonts/SairaCondensed-900-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('assets/fonts/Inter-400-800-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Saira Condensed Fallback';
+  src: local('Arial Narrow'), local('Arial'), local('ArialMT');
+  font-display: swap;
+  ascent-override: 143.3382%;
+  descent-override: 55.4409%;
+  line-gap-override: 0%;
+  size-adjust: 79.1834%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-display: swap;
+  ascent-override: 90.4881%;
+  descent-override: 22.5405%;
+  line-gap-override: 0%;
+  size-adjust: 107.0403%;
+}
+
+@font-face {
+  font-family: 'Twemoji Country Flags';
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url('assets/TwemojiCountryFlags.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ---------- Tokens ----------
+   Fundos e texto: a identidade da FCC (off-white, azul-claro, petróleo).
+   Tipos e botão dourado: os do Destrave. Em fundo claro, dourado como TEXTO
+   usa --gold-text (o --gold-lift não tem contraste para leitura). */
+:root {
+  --bg: #FAF9F6;          /* off-white */
+  --sky-bg: #B7DDE7;      /* azul-claro no tom do petróleo da faixa */
+  --hero-bg: #E8F4F7;     /* fundo da hero: quase branco (em todos os tamanhos) */
+  --surface: #FFFFFF;     /* cards */
+  --line: rgba(17, 66, 90, .14);
+  --field-line: #6E8794;  /* sublinhado dos campos: 3,4:1 sobre o off-white */
+
+  --ink: #11425A;         /* títulos (petróleo escuro da FCC) */
+  --text: #3A4C58;        /* texto corrido */
+  --muted: #325D67;       /* notas: o tom do fundo azul, mais escuro (cinza fica
+                             lavado no azul); 5:1 no azul-claro, 6,9:1 no off-white */
+  --petrol: #00657B;      /* acento, links e foco */
+  --band-bg: #00657B;     /* faixa do topo e fundo do popup (a mesma cor) */
+  --blue: #007FA0;        /* azul da FCC um degrau mais escuro: destaques do título
+                             (3,2:1 sobre o azul-claro; o #0094BA ficaria em 2,4:1) */
+
+  --gold: #E0A53A;
+  --gold-lift: #F7CB62;
+  --gold-deep: #B57414;
+  --gold-ink: #1C1203;
+  --gold-text: #9A6200;   /* valores em dinheiro: 4,8:1 sobre o off-white */
+
+  --alert: #C62828;
+
+  --font-display: 'Saira Condensed', 'Saira Condensed Fallback', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --beat: 3.2s;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* scrollbar-gutter: o espaço da barra de rolagem fica sempre reservado.
+   Sem isso, travar a rolagem (popup) muda a largura da página, que é
+   refeita inteira; ao fechar, o popup revelava a página em blocos. */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.nc-locked,
+html.nc-locked body {
+  overflow: hidden;
+}
+
+/* Com o popup aberto, o espaço da barra (vazio) fica na cor do popup */
+html.nc-locked {
+  background: var(--band-bg);
+}
+
+/* Com o popup aberto, o brilho contínuo dos botões da página (atrás dele)
+   para: nada ali precisa ser redesenhado, e a página aparece pronta quando
+   o popup fecha. Os botões do próprio popup seguem animados. */
+html.nc-locked .nc-root > :not(.nc-ap) .nc-cta,
+html.nc-locked .nc-root > :not(.nc-ap) .nc-cta::before {
+  animation-play-state: paused;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.nc-root {
+  overflow-x: hidden;
+  position: relative;
+}
+
+.nc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nc-nb {
+  white-space: nowrap;
+}
+
+/* ---------- Faixa do topo ---------- */
+.nc-band {
+  margin: 0;
+  padding: 11px 20px;
+  text-align: center;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  color: #FFFFFF;
+  background: var(--band-bg);
+  border-bottom: 2px solid var(--gold);
+  text-wrap: balance;
+}
+
+/* ---------- Seções ---------- */
+.nc-sec {
+  position: relative;
+  padding: clamp(72px, 9vw, 128px) 24px;
+}
+
+.nc-sec--alt {
+  background: var(--sky-bg);
+}
+
+.nc-sec--glow {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 255, 255, .8), transparent 70%),
+    var(--sky-bg);
+}
+
+.nc-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nc-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: .95;
+  letter-spacing: .005em;
+  margin: 0 0 clamp(20px, 2.8vw, 30px);
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.nc-text {
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  color: var(--text);
+  margin: 0 0 18px;
+  max-width: 62ch;
+}
+
+.nc-text:last-child {
+  margin-bottom: 0;
+}
+
+.nc-text strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BOTÃO — amarelo com iluminação animada (o mesmo do Destrave)
+   ========================================================================== */
+.nc-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 540px;
+  padding: 19px clamp(16px, 3vw, 28px);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  letter-spacing: .035em;
+  line-height: 1.05;
+  text-decoration: none;
+  color: var(--gold-ink);
+  background: linear-gradient(180deg, var(--gold-lift) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+  animation: nc-breathe var(--beat) ease-in-out infinite;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.nc-cta::before {
+  content: '';
+  position: absolute;
+  inset: -60% -14%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .8) 50%, transparent 62%);
+  transform: translateX(-125%);
+  animation: nc-sweep var(--beat) ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nc-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 0 rgba(0, 0, 0, .18);
+  pointer-events: none;
+}
+
+@keyframes nc-sweep {
+  0% {
+    transform: translateX(-125%);
+  }
+
+  55%,
+  100% {
+    transform: translateX(125%);
+  }
+}
+
+@keyframes nc-breathe {
+
+  0%,
+  100% {
+    box-shadow: 0 10px 26px -12px rgba(224, 165, 58, .55), 0 0 0 0 rgba(247, 203, 98, .45);
+  }
+
+  55% {
+    box-shadow: 0 18px 50px -10px rgba(224, 165, 58, .95), 0 0 0 14px rgba(247, 203, 98, 0);
+  }
+}
+
+.nc-cta:hover {
+  filter: brightness(1.08) saturate(1.05);
+  transform: translateY(-2px);
+}
+
+.nc-cta:active {
+  transform: translateY(1px);
+}
+
+.nc-cta__arrow {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: .82em;
+  transition: transform .18s ease;
+}
+
+.nc-cta:hover .nc-cta__arrow {
+  transform: translateX(5px);
+}
+
+.nc-cta--still {
+  animation: none;
+  box-shadow: 0 14px 38px -14px rgba(224, 165, 58, .8);
+}
+
+.nc-cta--still::before {
+  animation: none;
+  opacity: 0;
+}
+
+.nc-cta[aria-busy="true"] {
+  animation: none;
+  filter: saturate(.55);
+  cursor: progress;
+}
+
+.nc-cta[aria-busy="true"]::before {
+  animation: none;
+  opacity: 0;
+}
+
+.nc-cta-row {
+  margin-top: clamp(32px, 4.5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.nc-cta-row--center {
+  align-items: center;
+  text-align: center;
+}
+
+.nc-note {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 540px;
+}
+
+/* ==========================================================================
+   SEÇÃO 1 — TOPO
+   ========================================================================== */
+.nc-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(32px, 3.6vw, 52px) 24px clamp(56px, 6vw, 88px);
+  min-height: min(calc(100vh - 40px), 880px);
+  display: flex;
+  align-items: center;
+}
+
+.nc-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('assets/hero-aviao.webp') right top / cover no-repeat, var(--hero-bg);
+}
+
+.nc-hero-scrim {
+  /* Desktop: véu quase branco (o azul-claro original) da esquerda sobre a foto */
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(232, 244, 247, .97) 0%, rgba(232, 244, 247, .92) 36%, rgba(232, 244, 247, .4) 54%, rgba(232, 244, 247, 0) 68%),
+    linear-gradient(to top, var(--bg) 0%, rgba(250, 249, 246, 0) 22%);
+}
+
+.nc-hero__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nc-hero__col {
+  max-width: 640px;
+}
+
+/* v1a: título mais largo e um pouco menor, para fechar em 4 linhas no desktop.
+   Os outros elementos da coluna têm largura própria e não mudam. */
+.nc-hero__col--wide {
+  max-width: 740px;
+}
+
+.nc-hero__col--wide .nc-hero__title {
+  font-size: clamp(2.2rem, 3.7vw, 3.3rem);
+}
+
+/* Largura em em: acompanha a fonte, então quebra igual (4 linhas) em
+   qualquer desktop com a foto ao lado */
+@media (min-width: 1280px) {
+  .nc-hero__col--wide .nc-hero__title {
+    max-width: 14em;
+  }
+}
+
+/* Destaques do título */
+.nc-hl {
+  color: var(--blue);
+}
+
+.nc-hero__logo {
+  width: clamp(128px, 11vw, 156px);
+  height: auto;
+  margin: 0 0 clamp(22px, 2.6vw, 32px);
+}
+
+/* Chamada-filtro: a quem a página fala, antes do título */
+.nc-filter {
+  margin: 0 0 clamp(14px, 1.6vw, 20px);
+  max-width: 58ch;
+  font-size: clamp(.95rem, 1.2vw, 1.04rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--petrol);
+}
+
+.nc-hero__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.3rem, 4.1vw, 3.6rem);
+  line-height: .92;
+  letter-spacing: -.003em;
+  margin: 0 0 clamp(18px, 2.2vw, 26px);
+  text-wrap: balance;
+}
+
+/* Linha da profissão: frase inteira, então em Inter (caixa alta só nos títulos) */
+.nc-hero__line {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--petrol);
+  margin: 0 0 12px;
+  max-width: 44ch;
+  text-wrap: balance;
+}
+
+.nc-hero__lead {
+  font-size: clamp(1.03rem, 1.4vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 clamp(24px, 2.6vw, 30px);
+  max-width: 54ch;
+}
+
+.nc-hero .nc-cta-row {
+  margin-top: 0;
+}
+
+/* Entrada da hero: a única sequência automática da página */
+@media (prefers-reduced-motion: no-preference) {
+  .nc-hero-bg {
+    animation: nc-photo 1.4s var(--ease) both;
+  }
+
+  .nc-hero__col > * {
+    animation: nc-in .8s var(--ease) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 150ms);
+  }
+}
+
+@keyframes nc-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes nc-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO 2 — PROVAS (um card por pessoa: o vídeo, de onde veio, quanto
+   fatura, a fala). A capa é local; o player do YouTube só carrega no clique.
+   ========================================================================== */
+.nc-proofs {
+  list-style: none;
+  margin: clamp(36px, 5vw, 60px) 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.nc-proof {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px -30px rgba(17, 66, 90, .35);
+  border: 1px solid var(--line);
+}
+
+/* Vídeo: 16:9, a capa e o player ocupam o mesmo espaço (nada pula no clique) */
+.nc-proof__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+
+.nc-proof__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.nc-proof__play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+}
+
+.nc-proof__play img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.86) saturate(.92);
+  transition: filter .25s ease, transform .6s var(--ease);
+}
+
+/* Escurece o canto do botão; os rostos ficam no centro, livres */
+.nc-proof__play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(24deg, rgba(4, 11, 29, .72) 0%, rgba(4, 11, 29, 0) 46%);
+  pointer-events: none;
+}
+
+.nc-proof__icon {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold-lift) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+  box-shadow: 0 10px 26px -10px rgba(224, 165, 58, .8), inset 0 1px 0 rgba(255, 255, 255, .55);
+  transition: transform .2s ease;
+}
+
+.nc-proof__icon svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: var(--gold-ink);
+}
+
+.nc-proof__play:hover img {
+  filter: none;
+  transform: scale(1.03);
+}
+
+.nc-proof__play:hover .nc-proof__icon {
+  transform: scale(1.08);
+}
+
+/* O filtro da imagem a põe numa camada acima do outline do link:
+   o anel de foco vai no ::after, que fica por cima da imagem. */
+.nc-proof__play:focus-visible {
+  outline: 0;
+}
+
+.nc-proof__play:focus-visible::after {
+  border-radius: 15px 15px 0 0;
+  box-shadow: inset 0 0 0 3px var(--petrol), inset 0 0 0 5px #FFFFFF;
+}
+
+.nc-proof__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 26px) clamp(20px, 2.4vw, 26px) clamp(24px, 2.8vw, 30px);
+}
+
+.nc-proof__who {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.nc-proof__who strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nc-proof__fig {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.3rem, 3.4vw, 2.9rem);
+  line-height: .92;
+  letter-spacing: -.005em;
+  color: var(--gold-text);
+  text-wrap: balance;
+}
+
+.nc-proof__fig--text {
+  font-size: clamp(1.5rem, 2.1vw, 1.8rem);
+  line-height: 1;
+}
+
+.nc-proof__unit {
+  display: block;
+  margin-top: 6px;
+  font-size: .42em;
+  line-height: 1;
+  letter-spacing: .03em;
+  color: var(--gold-text);
+}
+
+.nc-proof__quote {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: .98rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+@media (min-width: 681px) {
+  .nc-proofs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nc-proofs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO 3 — CRENÇA
+   ========================================================================== */
+.nc-belief {
+  display: grid;
+  gap: clamp(22px, 4vw, 64px);
+  align-items: start;
+}
+
+.nc-belief__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  line-height: .86;
+  letter-spacing: -.005em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .nc-belief {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .nc-belief .nc-text:first-child {
+    margin-top: .4em;
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO 4 — A PROFISSÃO
+   ========================================================================== */
+.nc-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(26px, 3.4vw, 44px);
+  margin: clamp(40px, 5vw, 60px) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-pillar {
+  min-width: 0;
+}
+
+/* Foto de cada pilar; a linha com o traço dourado fica entre ela e o título */
+.nc-pillar__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: var(--sky-bg);
+}
+
+.nc-pillar__title {
+  position: relative;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  margin: 0 0 10px;
+}
+
+.nc-pillar__title::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.nc-pillar__text {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+.nc-quote {
+  margin: 0;
+  max-width: 880px;
+}
+
+.nc-quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.04;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.nc-quote cite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-style: normal;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.nc-quote cite::before {
+  content: '';
+  flex: none;
+  width: 26px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* ==========================================================================
+   SEÇÃO 5 — O QUE VOCÊ LEVA
+   ========================================================================== */
+.nc-take {
+  display: grid;
+  gap: 0 clamp(32px, 5vw, 80px);
+  grid-template-areas: "title" "list" "cta";
+}
+
+.nc-take__head {
+  grid-area: title;
+}
+
+.nc-take .nc-checks {
+  grid-area: list;
+}
+
+.nc-take .nc-cta-row {
+  grid-area: cta;
+}
+
+.nc-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.nc-checks li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.nc-checks svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+  fill: var(--gold-deep);
+}
+
+@media (min-width: 900px) {
+  .nc-take {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+    grid-template-areas: "title list" "cta list";
+    grid-template-rows: auto 1fr;
+  }
+
+  .nc-take .nc-cta-row {
+    margin-top: 8px;
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO 6 — PARA QUEM É
+   ========================================================================== */
+.nc-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.nc-fit__card {
+  padding: clamp(24px, 3.5vw, 38px);
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.nc-fit__card--yes {
+  border-color: rgba(224, 165, 58, .7);
+  background: linear-gradient(180deg, rgba(224, 165, 58, .12), rgba(224, 165, 58, 0) 60%), var(--surface);
+}
+
+.nc-fit__head {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1.55rem;
+  line-height: 1;
+  margin: 0 0 22px;
+}
+
+.nc-fit__card--yes .nc-fit__head {
+  color: var(--gold-text);
+}
+
+.nc-fit__card--no .nc-fit__head {
+  color: var(--muted);
+}
+
+.nc-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nc-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.nc-list svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.nc-list--yes svg {
+  fill: var(--gold-deep);
+}
+
+.nc-list--no svg {
+  fill: var(--alert);
+}
+
+.nc-list--no li {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   SEÇÃO 7 — QUEM CONDUZ
+   ========================================================================== */
+.nc-about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.nc-about__photo {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.nc-about__photo::before {
+  content: '';
+  position: absolute;
+  inset: 18% 6% 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95), transparent 65%);
+  filter: blur(30px);
+}
+
+.nc-about__photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+
+/* ==========================================================================
+   SEÇÃO 8 — COMO PARTICIPAR (sequência real: números fazem sentido)
+   ========================================================================== */
+.nc-how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px clamp(24px, 3vw, 40px);
+  margin: clamp(36px, 5vw, 56px) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nc-how;
+}
+
+.nc-how__item {
+  position: relative;
+  counter-increment: nc-how;
+  color: var(--text);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+  line-height: 1.5;
+}
+
+.nc-how__item::before {
+  content: counter(nc-how);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--gold-text);
+}
+
+.nc-how__item strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .nc-how__item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 72px;
+    right: calc(-1 * clamp(24px, 3vw, 40px) + 16px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(17, 66, 90, .14));
+  }
+}
+
+/* ==========================================================================
+   SEÇÃO 9 — PERGUNTAS FREQUENTES
+   ========================================================================== */
+.nc-faq {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.nc-faq__item {
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color .2s ease;
+}
+
+.nc-faq__item[open] {
+  border-color: rgba(224, 165, 58, .7);
+}
+
+.nc-faq__q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.nc-faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.nc-faq__q::after {
+  content: '+';
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--petrol);
+  transition: transform .2s ease;
+}
+
+.nc-faq__item[open] .nc-faq__q::after {
+  transform: rotate(45deg);
+}
+
+.nc-faq__a {
+  margin: 0;
+  padding: 0 22px 22px;
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 70ch;
+}
+
+/* ==========================================================================
+   SEÇÃO 10 — CHAMADA FINAL
+   ========================================================================== */
+.nc-final {
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 0%, var(--sky-bg), rgba(183, 221, 231, 0) 70%),
+    var(--bg);
+  text-align: center;
+}
+
+.nc-final .nc-title {
+  margin-inline: auto;
+}
+
+.nc-final .nc-text {
+  margin-inline: auto;
+  max-width: 52ch;
+}
+
+/* ---------- Rodapé ---------- */
+.nc-footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 24px 34px;
+  background: var(--sky-bg);
+}
+
+.nc-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 16px;
+  font-size: .78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   POPUP DE APLICAÇÃO — tela cheia, uma pergunta por vez
+   As etapas ficam empilhadas: a anterior sobe e some, a próxima entra
+   por baixo; ao voltar, o movimento inverte (classes .is-past / .is-active).
+   ========================================================================== */
+.nc-ap {
+  /* Fundo na cor da faixa do topo. Aqui dentro os tokens de texto viram
+     claros; todos passam 4,5:1 sobre o petróleo (branco 6,7:1). */
+  --ink: #FFFFFF;
+  --text: #DCEFF4;
+  --muted: #B7DDE7;
+  --petrol: #B7DDE7;      /* rótulos e anel de foco */
+  --line: rgba(255, 255, 255, .24);
+  --field-line: #8CBAC4;  /* sublinhado dos campos: 3,2:1 */
+  --alert: #FFD0D0;       /* erro: 4,8:1 */
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--band-bg);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .5s var(--ease);
+}
+
+.nc-ap.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.nc-ap:focus {
+  outline: 0;
+}
+
+.nc-ap__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+}
+
+.nc-ap__logo {
+  width: clamp(96px, 9vw, 122px);
+  height: auto;
+}
+
+.nc-ap__count {
+  margin: 0 0 0 auto;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nc-ap__count span {
+  color: var(--ink);
+}
+
+.nc-ap__close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.nc-ap__close:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+  background: rgba(255, 255, 255, .1);
+}
+
+.nc-ap__close svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Progresso: a linha de luz do Destrave, que enche a cada pergunta */
+.nc-ap__progress {
+  position: relative;
+  height: 3px;
+  background: rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+
+.nc-ap__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  min-width: 14px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  transition: width .7s var(--ease);
+}
+
+.nc-ap__fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent);
+  transform: translateX(-160px);
+  animation: nc-run var(--beat) ease-in-out infinite;
+}
+
+@keyframes nc-run {
+  0% {
+    transform: translateX(-160px);
+  }
+
+  60%,
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+.nc-ap__form {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+}
+
+.nc-step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(28px, 5vh, 56px) clamp(20px, 5vw, 48px) clamp(32px, 6vh, 64px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 64px, 0);
+  transition: opacity .32s ease, transform .5s var(--ease), visibility 0s linear .5s;
+}
+
+.nc-step.is-past {
+  transform: translate3d(0, -64px, 0);
+}
+
+.nc-step.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .5s ease .12s, transform .75s var(--ease) .08s, visibility 0s;
+}
+
+.nc-step__inner {
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Dentro da etapa, as peças entram em cascata (--i = ordem) */
+.nc-stag {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity .25s ease, transform .4s var(--ease);
+}
+
+.nc-step.is-active .nc-stag {
+  opacity: 1;
+  transform: none;
+  transition: opacity .5s ease, transform .7s var(--ease);
+  transition-delay: calc(.16s + var(--i, 0) * 55ms);
+}
+
+.nc-ap__title,
+.nc-q {
+  display: block;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: .94;
+  letter-spacing: .005em;
+  color: var(--ink);
+  margin: 0 0 clamp(22px, 3.4vh, 34px);
+  text-wrap: balance;
+}
+
+.nc-ap__title {
+  margin-bottom: 14px;
+}
+
+.nc-ap__sub {
+  margin: 0 0 clamp(28px, 4.4vh, 44px);
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.nc-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--petrol);
+}
+
+.nc-input,
+.nc-country {
+  width: 100%;
+  padding: 10px 2px 12px;
+  font-family: var(--font-body);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--field-line);
+  border-radius: 0;
+  outline: 0;
+  transition: border-color .2s ease;
+}
+
+.nc-input::placeholder {
+  color: rgba(255, 255, 255, .6);
+}
+
+.nc-input:focus,
+.nc-country:focus {
+  border-bottom-color: var(--gold);
+}
+
+.nc-input:focus-visible,
+.nc-country:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--gold-lift);
+  box-shadow: 0 2px 0 0 var(--gold-lift);
+}
+
+.nc-input[aria-invalid="true"] {
+  border-bottom-color: var(--alert);
+}
+
+.nc-phone {
+  display: flex;
+  gap: 14px;
+}
+
+.nc-country {
+  flex: none;
+  width: 116px;
+  padding-inline: 0;
+  font-family: 'Twemoji Country Flags', var(--font-body);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.nc-country option {
+  color: #11425A;
+  background: #FFFFFF;
+}
+
+.nc-phone .nc-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nc-error {
+  margin: 10px 0 0;
+  font-size: .9rem;
+  color: var(--alert);
+}
+
+/* Opções de escolha única */
+.nc-opts {
+  display: grid;
+  gap: 10px;
+}
+
+.nc-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .08);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.nc-opt:hover {
+  border-color: rgba(224, 165, 58, .75);
+  background-color: rgba(255, 255, 255, .13);
+}
+
+.nc-opt input {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.nc-opt__mark {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.nc-opt__mark::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--gold-ink);
+  transform: scale(0);
+  transition: transform .3s var(--ease);
+}
+
+.nc-opt input:checked + .nc-opt__mark {
+  border-color: var(--gold-deep);
+  background: var(--gold);
+}
+
+.nc-opt input:checked + .nc-opt__mark::after {
+  transform: scale(1);
+}
+
+.nc-opt:has(input:checked) {
+  border-color: var(--gold-lift);
+  background: rgba(255, 255, 255, .17);
+}
+
+.nc-opt:has(input:focus-visible) {
+  outline: 2px solid var(--petrol);
+  outline-offset: 3px;
+}
+
+.nc-opt.is-picked {
+  animation: nc-pick .34s var(--ease);
+}
+
+@keyframes nc-pick {
+  40% {
+    transform: scale(.985);
+  }
+}
+
+/* Navegação da etapa */
+.nc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(28px, 4.4vh, 44px);
+}
+
+.nc-cta--sm {
+  width: auto;
+  max-width: 100%;
+  padding: 15px 26px;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.nc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+
+.nc-back:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.nc-back svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   Tablet e notebook pequeno (681–1279px): a hero fica alta para a largura,
+   a foto amplia e o rosto cai atrás do título. A foto desce para baixo do
+   botão (foto inteira, ancorada no rodapé da hero). Lado a lado só ≥ 1280px.
+   ========================================================================== */
+@media (min-width: 681px) and (max-width: 1279px) {
+  .nc-hero {
+    min-height: 0;
+    display: block;
+    padding-bottom: 54vw;
+    background: var(--hero-bg);
+  }
+
+  .nc-hero-bg {
+    background: url('assets/hero-aviao.webp') right bottom / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to top, #000 40vw, transparent 56vw);
+    mask-image: linear-gradient(to top, #000 40vw, transparent 56vw);
+  }
+
+  .nc-hero-scrim {
+    background:
+      linear-gradient(to top, var(--bg) 0, rgba(250, 249, 246, 0) 10vw),
+      linear-gradient(90deg, rgba(232, 244, 247, .9) 0%, rgba(232, 244, 247, .5) 22%, rgba(232, 244, 247, 0) 42%);
+  }
+}
+
+/* ==========================================================================
+   Mobile (≤ 680px) — muda comportamento, não tamanho (README §4.6)
+   ========================================================================== */
+@media (max-width: 680px) {
+
+  /* Topo: texto em cima, recorte da foto (o homem no avião) no rodapé da hero */
+  .nc-hero {
+    min-height: 0;
+    display: block;
+    padding: 28px 20px 86vw;
+    background: var(--hero-bg);
+  }
+
+  .nc-hero-bg {
+    background: url('assets/hero-aviao-mobile.webp') center bottom / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to top, #000 70vw, transparent 94vw);
+    mask-image: linear-gradient(to top, #000 70vw, transparent 94vw);
+  }
+
+  .nc-hero-scrim {
+    background: linear-gradient(to top, var(--bg) 0, rgba(250, 249, 246, 0) 14vw);
+  }
+
+  .nc-hero__logo {
+    margin-bottom: 24px;
+  }
+
+  .nc-band {
+    font-size: .75rem;
+    letter-spacing: .08em;
+    padding: 10px 14px;
+  }
+
+  .nc-cta-row {
+    align-items: stretch;
+  }
+
+  .nc-cta {
+    max-width: none;
+    font-size: 1.08rem;
+    letter-spacing: .02em;
+    padding: 18px 16px;
+  }
+
+  .nc-sec {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nc-footer__inner {
+    justify-content: flex-start;
+  }
+
+  /* Popup: conteúdo no alto da tela, para o teclado não cobrir o campo */
+  .nc-step {
+    padding: 26px 20px 32px;
+  }
+
+  .nc-step__inner {
+    margin: 0 auto auto;
+  }
+
+  .nc-country {
+    width: 100px;
+  }
+
+  .nc-nav .nc-cta--sm {
+    flex: 1;
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nc-cta {
+    animation: none;
+    box-shadow: 0 14px 38px -12px rgba(224, 165, 58, .75);
+  }
+
+  .nc-cta::before,
+  .nc-ap__fill::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .nc-cta,
+  .nc-cta__arrow {
+    transition: none;
+  }
+
+  .nc-ap,
+  .nc-ap__fill {
+    transition: none;
+  }
+
+  /* Troca de pergunta: só um fade curto, sem deslocamento */
+  .nc-step,
+  .nc-step.is-past,
+  .nc-step.is-active,
+  .nc-stag,
+  .nc-step.is-active .nc-stag {
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .nc-step {
+    transition: opacity .2s ease, visibility 0s linear .2s;
+  }
+
+  .nc-step.is-active {
+    transition: opacity .2s ease, visibility 0s;
+  }
+
+  .nc-stag {
+    opacity: 1;
+  }
+
+  .nc-opt.is-picked {
+    animation: none;
+  }
+
+  .nc-proof__play:hover img,
+  .nc-proof__play:hover .nc-proof__icon {
+    transform: none;
+  }
+}
