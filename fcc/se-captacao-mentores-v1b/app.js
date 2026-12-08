@@ -32,11 +32,11 @@
   // Uma URL com COLE-AQUI é pulada no envio (proteção para ações novas).
   var WEBHOOKS = [
     // IGT / n8n: devolve headers CORS, aceita application/json.
-    { url: 'https://webhook.igtcoaching.com.br/webhook/COLE-AQUI-O-UUID-DO-N8N',
+    { url: 'https://webhook.igtcoaching.com.br/webhook/439b4c8a-5aeb-498b-9370-44078a468f6c',
       mode: 'cors', ct: 'application/json' },
 
     // Clint: sem CORS no preflight -> "simple request" (text/plain + no-cors).
-    { url: 'https://functions-api.clint.digital/endpoints/integration/webhook/COLE-AQUI-O-UUID-DA-CLINT',
+    { url: 'https://functions-api.clint.digital/endpoints/integration/webhook/58178057-bdc7-4334-bba5-015c165a0dd5',
       mode: 'no-cors', ct: 'text/plain;charset=UTF-8' }
   ];
 

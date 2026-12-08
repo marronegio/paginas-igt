@@ -27,7 +27,7 @@ Fluxo: botão → popup de tela cheia (7 perguntas, uma por vez) → webhooks n8
 | Item | Onde | Status |
 |---|---|---|
 | Webhook n8n (`f61bf1d0-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
-| Webhook Clint (`abe6b882-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
+| Webhook Clint (`37c094c4-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
 | Endereços das duas variantes na Central de Links | painel da Central | pendente |
 
 Além dos campos padrão (README §7.2), o payload leva as respostas (texto da opção escolhida)
@@ -156,12 +156,9 @@ Mesma estrutura e comportamento do funil Carreiras (popup de 7 perguntas, cards 
 
 | Item | Onde | Status |
 |---|---|---|
-| Webhook n8n | `app.js` → `WEBHOOKS` (v1a **e** v1b) | **pendente** (`COLE-AQUI`: o envio é pulado) |
-| Webhook Clint | `app.js` → `WEBHOOKS` (v1a **e** v1b) | **pendente** (`COLE-AQUI`) |
+| Webhook n8n (`f8ba2858-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
+| Webhook Clint (`d5941821-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
 | Endereços das duas variantes na Central de Links | painel da Central | pendente |
-
-Enquanto os webhooks estiverem com `COLE-AQUI`, a aplicação vai para o obrigado, mas o lead não
-chega a lugar nenhum. Não mande tráfego antes de configurar.
 
 Respostas no payload (texto da opção escolhida):
 
@@ -204,8 +201,8 @@ Mesmo tema escuro e componentes do funil Líderes. O que muda:
 
 | Item | Onde | Status |
 |---|---|---|
-| Webhook n8n | `app.js` → `WEBHOOKS` (v1a **e** v1b) | **pendente** (`COLE-AQUI`: o envio é pulado) |
-| Webhook Clint | `app.js` → `WEBHOOKS` (v1a **e** v1b) | **pendente** (`COLE-AQUI`) |
+| Webhook n8n (`439b4c8a-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
+| Webhook Clint (`58178057-…`) | `app.js` → `WEBHOOKS` (v1a **e** v1b) | configurado |
 | Endereços das duas variantes na Central de Links | painel da Central | pendente |
 
 Respostas no payload:

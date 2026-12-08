@@ -34,7 +34,7 @@
       mode: 'cors', ct: 'application/json' },
 
     // Clint: sem CORS no preflight -> "simple request" (text/plain + no-cors).
-    { url: 'https://functions-api.clint.digital/endpoints/integration/webhook/abe6b882-5368-4817-865f-b6e739c54eb9',
+    { url: 'https://functions-api.clint.digital/endpoints/integration/webhook/37c094c4-cf86-41ab-8aaf-f5869508e3aa',
       mode: 'no-cors', ct: 'text/plain;charset=UTF-8' }
   ];
 
