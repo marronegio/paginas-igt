@@ -19,8 +19,8 @@ As duas captações são iguais fora a seção 1 (faixa, título, linha da profi
 texto abaixo do botão). A v1b não tem chamada-filtro. Os outros botões da v1b seguem a copy
 ("Quero aplicar para o diagnóstico").
 
-Fluxo: botão → popup de tela cheia (7 perguntas, uma por vez) → webhooks n8n + Clint →
-`../se-captacao-carreiras-obrigado/` (com as UTMs).
+Fluxo: botão → popup de tela cheia (7 perguntas, uma por vez; ao passar do e-mail, o contato já
+vai para o n8n) → webhooks n8n + Clint → `../se-captacao-carreiras-obrigado/` (com as UTMs).
 
 ## Configuração
 
@@ -46,6 +46,47 @@ e a variante:
 As duas variantes mandam para os mesmos webhooks; o campo `pagina` diz de qual veio o lead.
 Trocou um webhook? Altere nas duas e suba o `?v=` do `app.js`. Antes de mandar tráfego, faça um
 envio real e confira o lead nos painéis do n8n e da Clint.
+
+### Envio parcial e envio completo
+
+Vale para os três funis (Carreiras, Líderes e Mentores). O n8n recebe dois envios, separados pelo
+campo `etapa`:
+
+| `etapa` | Quando | Para onde | O que leva |
+|---|---|---|---|
+| `parcial` | O lead passa da etapa do e-mail (Continuar, Enter ou submit) | Só o n8n | Contato (`nome`, `email`, `whatsapp`, `telefone`, `name`, `phone`), `pagina`, as 5 UTMs e `data` |
+| `completo` | Envio da última pergunta | n8n, com `etapa`; Clint, sem `etapa` (como antes) | Contato, respostas, `pagina`, UTMs e `data` |
+
+- O parcial não espera resposta: se o n8n falhar, o lead avança igual. Não redireciona e não
+  dispara evento de conversão.
+- Voltou e avançou sem mudar nada: não reenvia. Corrigiu nome, e-mail ou WhatsApp (trocar o DDI
+  conta): reenvia. Um lead pode gerar mais de um parcial antes do completo; no n8n, junte os
+  envios pelo e-mail ou pelo telefone.
+- O parcial só sai com WhatsApp, nome e e-mail válidos.
+- No `app.js`, o n8n é o webhook de `WEBHOOKS` cujo endereço começa com
+  `https://webhook.igtcoaching.com.br/`. A montagem do contato e das UTMs é comum aos dois envios
+  (`leadData()`).
+
+Exemplo de parcial (UTMs vazias quando a URL não traz):
+
+```json
+{
+  "etapa": "parcial",
+  "nome": "Maria Silva",
+  "email": "maria@exemplo.com",
+  "whatsapp": "+55 (11) 98765-4321",
+  "telefone": "+5511987654321",
+  "name": "Maria Silva",
+  "phone": "+5511987654321",
+  "pagina": "se-captacao-carreiras-v1a",
+  "utm_campaign": "",
+  "utm_medium": "",
+  "utm_source": "",
+  "utm_content": "",
+  "utm_term": "",
+  "data": "15/12/2026"
+}
+```
 
 ## Depoimentos em vídeo (seção 2)
 
@@ -172,6 +213,9 @@ Respostas no payload (texto da opção escolhida):
 }
 ```
 
+Envio parcial e campo `etapa`: iguais aos de Carreiras ([Envio parcial e envio
+completo](#envio-parcial-e-envio-completo)).
+
 # FCC · Funil SE Mentores (Diagnóstico de Mentoria)
 
 Captação orgânica do Diagnóstico de Mentoria. Copy: "Criar copy · LP de captação e obrigada ·
@@ -216,3 +260,6 @@ Respostas no payload:
   "pagina": "se-captacao-mentores-v1a"
 }
 ```
+
+Envio parcial e campo `etapa`: iguais aos de Carreiras ([Envio parcial e envio
+completo](#envio-parcial-e-envio-completo)).
