@@ -14,8 +14,8 @@ Copy: "Copy · LP de captação e obrigada · Orgânico · MBA - Lançamento Jan
 As duas captações são iguais fora a seção 1 (contador, selo/faixa e hero). A copy da versão B
 só traz a seção 1; as seções 2 a 7 são as da versão A.
 
-Fluxo: botão → popup (nome, e-mail, WhatsApp) → webhooks n8n + Clint → `../obrigado/` (com as
-UTMs) → Grupo VIP.
+Fluxo: botão → popup (nome, e-mail, WhatsApp) → webhooks n8n + Clint + Lançamentos →
+`../obrigado/` (com as UTMs) → Grupo VIP.
 
 ## Configuração
 
@@ -24,6 +24,7 @@ UTMs) → Grupo VIP.
 | Data da revelação (contador do topo) | `app.js` → `REVEAL_DATE` (`2027-01-19T20:00:00-03:00`), nas duas | configurado |
 | Webhook n8n (`1fce9113-…`) | `app.js` → `WEBHOOKS`, nas duas | configurado |
 | Webhook Clint (`53a04f45-…`) | `app.js` → `WEBHOOKS`, nas duas | configurado |
+| Webhook Lançamentos (Supabase, `lancamentos-webhook`) | `app.js` → `WEBHOOKS`, nas duas | configurado |
 | Link do Grupo VIP (`mba-grupos-wpp-jan27`) | `obrigado/ty.js` → `GROUP_URL` **e** `href` do `#group-cta` em `obrigado/index.html` | configurado |
 | Endereços das duas versões na Central de Links | painel da Central | **pendente** |
 
@@ -32,7 +33,7 @@ A obrigado leva ao grupo sozinha depois de 5 s, se a pessoa não clicar; as UTMs
 O payload segue a README §7.2 e leva também `pagina` (`mba-t1-captacao-a` ou `mba-t1-captacao-b`),
 para saber de qual versão veio o lead. As duas mandam para os mesmos webhooks.
 
-Antes de mandar tráfego, faça um envio real e confira o lead nos painéis do n8n e da Clint.
+Antes de mandar tráfego, faça um envio real e confira o lead nos painéis do n8n, da Clint e do Lançamentos.
 
 ## Ao editar
 

@@ -37,7 +37,11 @@
 
     // Clint: sem CORS no preflight -> "simple request" (text/plain + no-cors).
     { url: 'https://functions-api.clint.digital/endpoints/integration/webhook/53a04f45-54e6-422b-959b-195152bdd627',
-      mode: 'no-cors', ct: 'text/plain;charset=UTF-8' }
+      mode: 'no-cors', ct: 'text/plain;charset=UTF-8' },
+
+    // Lançamentos (Supabase): responde ao preflight, aceita application/json.
+    { url: 'https://pkuwhymuwcxvyrddgdld.supabase.co/functions/v1/lancamentos-webhook?token=0a1445f82dd24592ad7868d59a43ddd012608c3c02704e51936041bcddc43e21',
+      mode: 'cors', ct: 'application/json' }
   ];
 
   /* ----------------------------------------------------------------------
