@@ -3,6 +3,7 @@
 > Este arquivo cobre três funis: Carreiras (abaixo), [Líderes](#fcc--funil-se-líderes-diagnóstico-de-liderança)
 > e [Mentores](#fcc--funil-se-mentores-diagnóstico-de-mentoria) (no fim). Os três usam os mesmos
 > componentes; Líderes e Mentores são a versão escura.
+> Cada funil tem também uma [página só com o formulário](#páginas-só-com-o-formulário--form).
 
 Captação orgânica do Diagnóstico de Nova Carreira (30 minutos com um especialista do IGT).
 Segue o padrão do [README da raiz](../README.md).
@@ -263,3 +264,24 @@ Respostas no payload:
 
 Envio parcial e campo `etapa`: iguais aos de Carreiras ([Envio parcial e envio
 completo](#envio-parcial-e-envio-completo)).
+
+# Páginas só com o formulário (`-form`)
+
+O popup de aplicação de cada funil como página própria, sem a landing page.
+
+| Pasta | Obrigado | `pagina` no payload |
+|---|---|---|
+| `se-captacao-carreiras-form/` | `se-captacao-carreiras-obrigado/` | `se-captacao-carreiras-form` |
+| `se-captacao-lideres-form/` | `se-captacao-lideres-obrigado/` | `se-captacao-lideres-form` |
+| `se-captacao-mentores-form/` | `se-captacao-mentores-obrigado/` | `se-captacao-mentores-form` |
+
+- Perguntas, validação, webhooks, envio parcial/completo e UTMs são os mesmos das captações. O
+  código é uma cópia: trocou um webhook ou uma pergunta? Altere em v1a, v1b **e** `-form`.
+- Não há X nem Esc (não existe página atrás). O campo também não recebe foco ao abrir: na Central
+  de Links, isso contaria `form_inicio` em toda visita. No computador, digitar um número já
+  preenche o WhatsApp.
+- Animações: entrada em cascata ao carregar (`.nc-boot`), troca de pergunta igual à do popup e dois
+  fachos de luz no fundo que cruzam a tela conforme o progresso (`--p`, definido no `app.js`). Com
+  "reduzir movimento", o fundo fica parado.
+- Em Carreiras os fachos são fracos de propósito: o petróleo tem pouca folga de contraste.
+- Endereços das três páginas na Central de Links: pendente.
